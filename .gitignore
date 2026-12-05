@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# generated data (re-created deterministically by `python -m src.generate_data`)
+data/*.csv
+data/splits/
+reports/batch_scores_*.csv
+reports/*.npz
