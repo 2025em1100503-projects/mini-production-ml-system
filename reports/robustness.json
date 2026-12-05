@@ -1,0 +1,142 @@
+[
+  {
+    "case": "Clean low-risk transaction",
+    "category": "reference",
+    "http": 200,
+    "outcome": "scored 0.0004 -> approve [model]",
+    "notes": ""
+  },
+  {
+    "case": "All optional fields missing",
+    "category": "missing values",
+    "http": 200,
+    "outcome": "scored 0.0010 -> approve [model]",
+    "notes": "imputed:customer_age,distance_from_home_km,avg_amount_30d,txn_count_1h,device_type,home_co"
+  },
+  {
+    "case": "Explicit nulls in optional fields",
+    "category": "missing values",
+    "http": 200,
+    "outcome": "scored 0.0007 -> approve [model]",
+    "notes": "imputed:customer_age,avg_amount_30d,device_type"
+  },
+  {
+    "case": "Unseen merchant category 'crypto_exchange'",
+    "category": "unseen category",
+    "http": 200,
+    "outcome": "scored 0.0004 -> approve [model]",
+    "notes": "unseen_category:merchant_category=crypto_exchange"
+  },
+  {
+    "case": "Unseen country 'ZZ' + unseen device 'smartwatch'",
+    "category": "unseen category",
+    "http": 200,
+    "outcome": "scored 0.0004 -> approve [model]",
+    "notes": "unseen_category:device_type=smartwatch; unseen_category:country=ZZ"
+  },
+  {
+    "case": "Mixed-case / padded category ' Restaurant '",
+    "category": "unseen category",
+    "http": 200,
+    "outcome": "scored 0.0004 -> approve [model]",
+    "notes": ""
+  },
+  {
+    "case": "Extreme amount 999,999 (within hard limit)",
+    "category": "outlier",
+    "http": 200,
+    "outcome": "scored 0.0051 -> review [model]",
+    "notes": "out_of_training_range:amount"
+  },
+  {
+    "case": "Extreme velocity: 9,000 txns in 1h",
+    "category": "outlier",
+    "http": 200,
+    "outcome": "scored 0.0016 -> review [model]",
+    "notes": "out_of_training_range:txn_count_1h; out_of_training_range:txn_count_24h"
+  },
+  {
+    "case": "Max distance 25,000 km",
+    "category": "outlier",
+    "http": 200,
+    "outcome": "scored 0.0074 -> review [model]",
+    "notes": "out_of_training_range:distance_from_home_km"
+  },
+  {
+    "case": "Amount 5e9 (beyond hard limit)",
+    "category": "malformed",
+    "http": 422,
+    "outcome": "rejected (1 field error(s))",
+    "notes": "amount: Input should be less than or equal to 1000000"
+  },
+  {
+    "case": "Negative amount",
+    "category": "malformed",
+    "http": 422,
+    "outcome": "rejected (1 field error(s))",
+    "notes": "amount: Input should be greater than 0"
+  },
+  {
+    "case": "Amount as string 'abc'",
+    "category": "malformed",
+    "http": 422,
+    "outcome": "rejected (1 field error(s))",
+    "notes": "amount: Input should be a valid number, unable to parse string as a number"
+  },
+  {
+    "case": "Invalid timestamp",
+    "category": "malformed",
+    "http": 422,
+    "outcome": "rejected (1 field error(s))",
+    "notes": "timestamp: Input should be a valid datetime or date, invalid character in year"
+  },
+  {
+    "case": "Unknown channel enum 'fax'",
+    "category": "malformed",
+    "http": 422,
+    "outcome": "rejected (1 field error(s))",
+    "notes": "channel: Input should be 'pos', 'online', 'contactless' or 'atm'"
+  },
+  {
+    "case": "Missing required field 'amount'",
+    "category": "malformed",
+    "http": 422,
+    "outcome": "rejected (1 field error(s))",
+    "notes": "amount: Field required"
+  },
+  {
+    "case": "Country code 'INDIA'",
+    "category": "malformed",
+    "http": 422,
+    "outcome": "rejected (1 field error(s))",
+    "notes": "country: String should match pattern '^[A-Za-z]{2}$'"
+  },
+  {
+    "case": "Body is not JSON",
+    "category": "malformed",
+    "http": 422,
+    "outcome": "rejected (1 field error(s))",
+    "notes": "1: JSON decode error"
+  },
+  {
+    "case": "Empty JSON object",
+    "category": "malformed",
+    "http": 422,
+    "outcome": "rejected (6 field error(s))",
+    "notes": "transaction_id: Field required; timestamp: Field required; amount: Field required; merchan"
+  },
+  {
+    "case": "Model raises at inference (simulated OOM)",
+    "category": "model failure",
+    "http": 200,
+    "outcome": "scored 0.95 -> review [fallback_rule]",
+    "notes": "rule fallback; never auto-blocks"
+  },
+  {
+    "case": "3 consecutive model failures",
+    "category": "model failure",
+    "http": 200,
+    "outcome": "/health status=degraded, circuit_open=True",
+    "notes": "traffic routed to rule for 30 s cool-down"
+  }
+]

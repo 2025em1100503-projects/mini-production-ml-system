@@ -1,0 +1,62 @@
+{
+  "model_version": "fraud-lgbm-20261129-1305",
+  "trained_at_utc": "2026-11-29T13:05:40+00:00",
+  "algorithm": "LightGBM (scale_pos_weight=1.0) + cost-tuned threshold, sklearn Pipeline",
+  "hyperparameters": {
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "spw": "none",
+    "scale_pos_weight": 1.0,
+    "best_iter": 383,
+    "val_pr_auc": 0.7072
+  },
+  "decision_threshold": 0.1303043915616727,
+  "review_threshold": 0.026850926836284098,
+  "fallback_rule_threshold": 0.5,
+  "train_fraud_prior": 0.004422390528423435,
+  "validation_metrics": {
+    "pr_auc": 0.7072479093517761,
+    "roc_auc": 0.9036565739397175,
+    "recall_at_p80": 0.6706349206349206,
+    "threshold": 0.1303043915616727,
+    "precision": 0.783410138248848,
+    "recall": 0.6746031746031746,
+    "f1": 0.7249466950959488,
+    "f1_macro": 0.8618171194858311,
+    "accuracy": 0.9973875534133944,
+    "alert_rate_pct": 0.4394580692197088,
+    "tp": 170,
+    "fp": 47,
+    "fn": 82,
+    "tn": 49080,
+    "cost_usd": 5608.8,
+    "no_model_cost_usd": 38025.8,
+    "cost_saving_pct": 85.250014463864
+  },
+  "input_numeric": [
+    "amount",
+    "customer_age",
+    "account_age_days",
+    "distance_from_home_km",
+    "txn_count_1h",
+    "txn_count_24h",
+    "avg_amount_30d",
+    "seconds_since_last_txn"
+  ],
+  "input_categorical": [
+    "merchant_category",
+    "channel",
+    "device_type",
+    "country",
+    "home_country"
+  ],
+  "n_model_features": 52,
+  "data_sha256_16": "561140d8cc33e2de",
+  "cost_model": {
+    "fp_cost_usd": 15.0,
+    "fn_cost": "transaction amount"
+  },
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0"
+}

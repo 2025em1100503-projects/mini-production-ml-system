@@ -1,0 +1,97 @@
+{
+  "config": {
+    "n_requests": 2000,
+    "concurrency": 8,
+    "workers": 1,
+    "cpu_count": 2,
+    "python": "3.13.18"
+  },
+  "sequential_client": {
+    "n": 2000,
+    "mean_ms": 10.395,
+    "p50_ms": 9.949,
+    "p95_ms": 13.1,
+    "p99_ms": 15.471,
+    "max_ms": 54.933
+  },
+  "sequential_server": {
+    "n": 2000,
+    "mean_ms": 9.251,
+    "p50_ms": 8.85,
+    "p95_ms": 11.801,
+    "p99_ms": 13.642,
+    "max_ms": 22.07
+  },
+  "sequential_rps": 96.2,
+  "batch_endpoint": {
+    "1": {
+      "n": 200,
+      "mean_ms": 10.728,
+      "p50_ms": 10.476,
+      "p95_ms": 12.545,
+      "p99_ms": 15.031,
+      "max_ms": 24.569,
+      "rows_per_s": 95.5
+    },
+    "10": {
+      "n": 20,
+      "mean_ms": 11.363,
+      "p50_ms": 11.299,
+      "p95_ms": 12.309,
+      "p99_ms": 12.377,
+      "max_ms": 12.394,
+      "rows_per_s": 885.0
+    },
+    "100": {
+      "n": 5,
+      "mean_ms": 18.446,
+      "p50_ms": 18.163,
+      "p95_ms": 19.197,
+      "p99_ms": 19.351,
+      "max_ms": 19.39,
+      "rows_per_s": 5505.8
+    },
+    "1000": {
+      "n": 5,
+      "mean_ms": 107.568,
+      "p50_ms": 102.123,
+      "p95_ms": 127.181,
+      "p99_ms": 129.868,
+      "max_ms": 130.54,
+      "rows_per_s": 9792.1
+    }
+  },
+  "concurrent": {
+    "n": 2000,
+    "mean_ms": 87.92,
+    "p50_ms": 86.555,
+    "p95_ms": 126.168,
+    "p99_ms": 158.988,
+    "max_ms": 206.86,
+    "throughput_rps": 90.6,
+    "errors": 0
+  },
+  "concurrent_2_workers": {
+    "n": 2000,
+    "mean_ms": 105.108,
+    "p50_ms": 107.562,
+    "p95_ms": 143.485,
+    "p99_ms": 163.363,
+    "max_ms": 345.048,
+    "throughput_rps": 75.7,
+    "errors": 0
+  },
+  "model_only_single_row": {
+    "n": 500,
+    "mean_ms": 7.161,
+    "p50_ms": 6.448,
+    "p95_ms": 9.372,
+    "p99_ms": 10.667,
+    "max_ms": 34.23
+  },
+  "batch_cli": {
+    "rows": 328208,
+    "wall_s_incl_startup": 6.69,
+    "rows_per_s_incl_startup": 49082.0
+  }
+}
