@@ -51,7 +51,7 @@ mini-production-ml-system/
 Requires Python 3.12+ (developed and tested on 3.13).
 
 ```bash
-git clone https://github.com/2025em1100503-commits/mini-production-ml-system.git
+git clone https://github.com/2025em1100503-projects/mini-production-ml-system.git
 cd mini-production-ml-system
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
